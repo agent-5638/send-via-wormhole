@@ -1,0 +1,17 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.agent5638.wormholeshare" android:versionCode="1" android:versionName="0.1">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
+    <uses-permission android:name="com.termux.permission.RUN_COMMAND"/>
+    <queries><package android:name="com.termux"/></queries>
+    <application android:label="Send via Wormhole" android:icon="@drawable/portal"
+        android:allowBackup="false" android:theme="@android:style/Theme.Material.Dialog.Alert">
+        <activity android:name=".Share" android:exported="true" android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="*/*"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
